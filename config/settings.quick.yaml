@@ -1,0 +1,61 @@
+project:
+  seed: 42
+  test_size: 0.15
+  val_size: 0.15
+  standardize: true
+
+data:
+  csv_path: data/raw/nvd_cve_records.csv
+  cvss_version: "3.1"
+  extra_features:
+    - description_length
+    - cve_tag_count
+    - reference_count
+    - weakness_count
+    - cpe_match_count
+    - epss_score
+    - epss_percentile
+    - kev_is_known_exploited
+
+models:
+  linear:
+    l2_reg: 0.001
+    l1_reg: 0.001
+  softmax:
+    l2_reg: 0.001
+
+optimizers:
+  gd:
+    max_iter: 80
+    tol: 1.0e-8
+    step_size: 0.1
+    line_search: fixed
+  sgd:
+    max_epoch: 20
+    batch_size: 1024
+    step_size: 0.05
+    decay: 0.0
+    tol: 1.0e-8
+  agd:
+    max_iter: 80
+    tol: 1.0e-8
+    step_size: 0.1
+    line_search: fixed
+  newton:
+    max_iter: 8
+    tol: 1.0e-10
+    step_size: 1.0
+    line_search: fixed
+  line_search:
+    alpha: 0.25
+    beta: 0.5
+    min_step: 1.0e-12
+
+output:
+  save_tables: true
+  save_figures: true
+  table_dir: outputs/tables
+  figure_dir: outputs/figures
+
+guided:
+  lr_grid: [0.001, 0.01, 0.1, 1.0, 2.0]
